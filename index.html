@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TONY SHUTTER OS ✦ 2039 LIVING WALLPAPER</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
+  body {
+    background: radial-gradient(circle at 50% 38%, #12202b 0%, #070d12 65%, #040608 100%);
+    min-height: 100vh; overflow-x: hidden;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    color: #00ffcc;
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+    padding: 12px 12px 16px; position: relative;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0;
+    background:
+      radial-gradient(circle at 50% 42%, rgba(0,255,204,0.07) 0%, transparent 55%),
+      repeating-linear-gradient(to bottom, rgba(0,255,204,0.02) 0 1px, transparent 1px 4px);
+    pointer-events: none; z-index: 1;
+  }
+
+  /* CLOCK */
+  .top-bar { text-align: center; z-index: 10; }
+  #clock {
+    font-family: monospace; font-size: clamp(2rem, 6vw, 3rem);
+    font-weight: 800; letter-spacing: 3px; color: #00ffe1;
+    text-shadow: 0 0 12px rgba(0,255,204,0.85), 0 0 28px rgba(0,119,255,0.7);
+  }
+  #date {
+    font-size: 0.75rem; color: #88aa99; letter-spacing: 2.5px;
+    text-transform: uppercase; margin-top: 4px; font-weight: 600;
+  }
+
+  /* AVATAR + SVG RIG */
+  .stage { position: relative; display: flex; flex-direction: column; align-items: center; perspective: 900px; z-index: 10; }
+  .avatar-frame {
+    position: relative; width: clamp(230px, 60vw, 285px); height: clamp(230px, 60vw, 285px);
+    border-radius: 50%; padding: 5px;
+    background: linear-gradient(135deg, #00ffcc, #0055ff, #00ffe1, #0077ff);
+    background-size: 200% 200%; animation: borderShift 6s ease infinite;
+    box-shadow: 0 0 34px rgba(0,255,204,0.55), 0 0 75px rgba(0,100,255,0.28);
+    cursor: pointer; transform-style: preserve-3d; transition: box-shadow 0.25s ease;
+  }
+  .avatar-frame.speaking {
+    box-shadow: 0 0 46px rgba(0,255,204,0.85), 0 0 95px rgba(0,119,255,0.5);
+  }
+  @keyframes borderShift { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
+
+  .avatar-inner {
+    position: relative; width: 100%; height: 100%; border-radius: 50%;
+    overflow: hidden; border: 3px solid #050709; background: #0a1016;
+  }
+  #portraitImg {
+    width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%;
+    display: block; filter: contrast(1.05) brightness(0.97); pointer-events: none;
+  }
+  .portrait-vignette {
+    position: absolute; inset: 0; border-radius: 50%;
+    box-shadow: inset 0 0 26px rgba(5,7,9,0.72); pointer-events: none; z-index: 12;
+  }
+  #faceRigSvg {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    z-index: 20; pointer-events: none; overflow: visible;
+  }
+
+  .status-dot {
+    position: absolute; bottom: 14px; right: 14px; width: 24px; height: 24px;
+    background: #00ffcc; border-radius: 50%; border: 4px solid #050709;
+    box-shadow: 0 0 16px #00ffcc, 0 0 28px #0077ff; z-index: 30;
+    animation: statusPulse 2.2s infinite ease-in-out;
+  }
+  @keyframes statusPulse { 0%,100%{transform:scale(1);opacity:.9} 50%{transform:scale(1.16);opacity:1} }
+
+  .expr-tag {
+    margin-top: 8px; font-family: monospace; font-size: 0.68rem; letter-spacing: 1.8px;
+    text-transform: uppercase; color: #00ffe1; background: rgba(0,255,204,0.08);
+    border: 1px solid rgba(0,255,204,0.28); padding: 3px 12px; border-radius: 999px;
+  }
+
+  /* SPEECH BUBBLE */
+  .speech-bubble {
+    margin-top: 10px; background: rgba(5,10,15,0.86);
+    border: 1px solid rgba(0,255,204,0.65); padding: 11px 16px; border-radius: 16px;
+    font-size: clamp(0.86rem, 2.5vw, 0.98rem); width: min(92vw, 460px);
+    text-align: center; color: #f0fdfa; text-shadow: 0 0 8px rgba(0,255,204,0.55);
+    min-height: 48px; display: flex; align-items: center; justify-content: center; z-index: 15;
+  }
+  .speech-bubble.active-speech {
+    border-color: #00ffe1;
+    box-shadow: 0 0 28px rgba(0,255,204,0.35);
+  }
+
+  /* CONTROLS */
+  .dock {
+    width: min(94vw, 510px); margin-top: 10px;
+    display: flex; flex-direction: column; gap: 7px; z-index: 20;
+  }
+  .row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+  .cyber-input {
+    flex: 1; min-width: 140px; background: rgba(7,13,19,0.85);
+    border: 1px solid rgba(0,255,204,0.3); border-radius: 11px;
+    padding: 8px 11px; font-size: 0.8rem; color: #e6fffb; outline: none;
+  }
+  input, .cyber-input { -webkit-user-select: text; user-select: text; font-size: 16px; }
+  .cyber-input:focus { border-color: #00ffcc; box-shadow: 0 0 12px rgba(0,255,204,0.25); }
+  .cyber-btn {
+    background: linear-gradient(135deg, rgba(0,255,204,0.2), rgba(0,119,255,0.24));
+    border: 1px solid rgba(0,255,204,0.55); color: #00ffe1;
+    font-size: 0.75rem; font-weight: 700; padding: 8px 11px; border-radius: 11px;
+    cursor: pointer; white-space: nowrap;
+  }
+  .cyber-btn:active { transform: scale(0.96); }
+  .cyber-btn.active-pill {
+    background: rgba(0,255,204,0.28); border-color: #00ffe1; color: #fff;
+    box-shadow: 0 0 12px rgba(0,255,204,0.35);
+  }
+
+  /* CALIBRATION */
+  .calib {
+    display: none; background: rgba(6,11,16,0.92);
+    border: 1px solid rgba(0,255,204,0.3); border-radius: 14px;
+    padding: 10px 12px; font-size: 0.73rem; color: #99d5c9;
+  }
+  .calib.show { display: block; }
+  .calib-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .calib input[type="range"] { width: 100%; accent-color: #00ffcc; }
+
+  .bottom-bar {
+    margin-top: 8px; font-family: monospace; font-size: 0.7rem;
+    color: #557766; letter-spacing: 2px; text-align: center; z-index: 10;
+  }
+</style>
+</head>
+<body>
+
+  <header class="top-bar">
+    <div id="clock">00:00:00</div>
+    <div id="date">LOADING DATE...</div>
+  </header>
+
+  <main class="stage">
+    <div id="avatarFrame" class="avatar-frame" onclick="speakNextQuote()" title="Tap Tony to speak">
+      <div class="avatar-inner">
+        <img id="portraitImg" src="face.jpeg" alt="Tony Avatar">
+        <div class="portrait-vignette"></div>
+
+        <!-- SVG FACIAL RIG (Eyes + Talking Mouth) -->
+        <svg id="faceRigSvg" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="2.6" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <filter id="lipFeather" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="1.0"/>
+            </filter>
+            <clipPath id="leftEyeClip">
+              <path id="leftEyeClipPath" d="M 80,136 Q 103,125 125,137 Q 103,146 80,136 Z"/>
+            </clipPath>
+            <clipPath id="rightEyeClip">
+              <path id="rightEyeClipPath" d="M 175,137 Q 197,125 220,136 Q 197,146 175,137 Z"/>
+            </clipPath>
+            <clipPath id="mouthCavityClip">
+              <path id="mouthCavityClipPath" d="M 124,200 Q 150,200 176,200 Q 150,200 124,200 Z"/>
+            </clipPath>
+
+            <radialGradient id="cyberIrisGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#000000"/>
+              <stop offset="28%" stop-color="#021214"/>
+              <stop offset="42%" stop-color="#00fff2"/>
+              <stop offset="68%" stop-color="#00d9b8"/>
+              <stop offset="88%" stop-color="#0066ff"/>
+              <stop offset="100%" stop-color="#002b4d"/>
+            </radialGradient>
+
+            <linearGradient id="eyelidSkinGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#5c3828"/>
+              <stop offset="65%" stop-color="#754935"/>
+              <stop offset="100%" stop-color="#2b1810"/>
+            </linearGradient>
+
+            <linearGradient id="tonyUpperLipGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#8a5652" stop-opacity="0.95"/>
+              <stop offset="55%" stop-color="#a06762" stop-opacity="0.96"/>
+              <stop offset="100%" stop-color="#79463f" stop-opacity="0.96"/>
+            </linearGradient>
+            <linearGradient id="tonyLowerLipGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#a4706c" stop-opacity="0.95"/>
+              <stop offset="42%" stop-color="#c99390" stop-opacity="0.96"/>
+              <stop offset="82%" stop-color="#b57f7b" stop-opacity="0.95"/>
+              <stop offset="100%" stop-color="#8a514c" stop-opacity="0.9"/>
+            </linearGradient>
+
+            <radialGradient id="cavityGrad" cx="50%" cy="40%" r="65%">
+              <stop offset="0%" stop-color="#24070b"/>
+              <stop offset="70%" stop-color="#120204"/>
+              <stop offset="100%" stop-color="#050001"/>
+            </radialGradient>
+            <linearGradient id="teethGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#d6d3d1"/>
+              <stop offset="50%" stop-color="#f5f5f4"/>
+              <stop offset="100%" stop-color="#cbd5e1"/>
+            </linearGradient>
+            <radialGradient id="tongueGrad" cx="50%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#b85d68"/>
+              <stop offset="75%" stop-color="#8a3843"/>
+              <stop offset="100%" stop-color="#591d25"/>
+            </radialGradient>
+          </defs>
+
+          <!-- BROWS -->
+          <g opacity="0.78">
+            <path id="leftBrow" d="M 73,119 Q 99,108 126,119" fill="none" stroke="#1c110c" stroke-width="4.2" stroke-linecap="round" filter="url(#lipFeather)"/>
+            <path id="rightBrow" d="M 174,119 Q 201,108 227,119" fill="none" stroke="#1c110c" stroke-width="4.2" stroke-linecap="round" filter="url(#lipFeather)"/>
+          </g>
+
+          <!-- LEFT EYE -->
+          <g id="leftEyeAll">
+            <ellipse id="leftEyeGlow" cx="102.5" cy="136.5" rx="22" ry="9.5" fill="none" stroke="#00ffcc" stroke-width="1.4" opacity="0.45" filter="url(#softGlow)"/>
+            <g clip-path="url(#leftEyeClip)">
+              <rect x="75" y="120" width="56" height="32" fill="#042f2e" opacity="0.55"/>
+              <g id="leftIrisGroup">
+                <circle cx="102.5" cy="136" r="8.2" fill="url(#cyberIrisGrad)" filter="url(#softGlow)"/>
+                <circle cx="102.5" cy="136" r="5.6" fill="none" stroke="#a5f3fc" stroke-width="0.6" stroke-dasharray="2.5 1.5" opacity="0.85"/>
+                <circle cx="102.5" cy="136" r="3.1" fill="#020617"/>
+                <circle cx="100.3" cy="133.8" r="1.4" fill="#ffffff" opacity="0.92"/>
+                <circle cx="104.8" cy="137.8" r="0.7" fill="#00ffe1" opacity="0.85"/>
+              </g>
+              <rect id="leftUpperLid" x="74" y="106" width="58" height="22" rx="6" fill="url(#eyelidSkinGrad)"/>
+              <rect id="leftLowerLid" x="74" y="144" width="58" height="20" rx="6" fill="url(#eyelidSkinGrad)"/>
+            </g>
+            <path id="leftLashLine" d="M 80,136 Q 103,125 125,137" fill="none" stroke="#090504" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+          </g>
+
+          <!-- RIGHT EYE -->
+          <g id="rightEyeAll">
+            <ellipse id="rightEyeGlow" cx="197.5" cy="136.5" rx="22" ry="9.5" fill="none" stroke="#00ffcc" stroke-width="1.4" opacity="0.45" filter="url(#softGlow)"/>
+            <g clip-path="url(#rightEyeClip)">
+              <rect x="169" y="120" width="56" height="32" fill="#042f2e" opacity="0.55"/>
+              <g id="rightIrisGroup">
+                <circle cx="197.5" cy="136" r="8.2" fill="url(#cyberIrisGrad)" filter="url(#softGlow)"/>
+                <circle cx="197.5" cy="136" r="5.6" fill="none" stroke="#a5f3fc" stroke-width="0.6" stroke-dasharray="2.5 1.5" opacity="0.85"/>
+                <circle cx="197.5" cy="136" r="3.1" fill="#020617"/>
+                <circle cx="195.3" cy="133.8" r="1.4" fill="#ffffff" opacity="0.92"/>
+                <circle cx="199.8" cy="137.8" r="0.7" fill="#00ffe1" opacity="0.85"/>
+              </g>
+              <rect id="rightUpperLid" x="168" y="106" width="58" height="22" rx="6" fill="url(#eyelidSkinGrad)"/>
+              <rect id="rightLowerLid" x="168" y="144" width="58" height="20" rx="6" fill="url(#eyelidSkinGrad)"/>
+            </g>
+            <path id="rightLashLine" d="M 175,137 Q 197,125 220,136" fill="none" stroke="#090504" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+          </g>
+
+          <!-- MOUTH -->
+          <g id="mouthMasterGroup">
+            <ellipse id="chinShadow" cx="150" cy="216" rx="18" ry="4" fill="#1c0d08" opacity="0.45" filter="url(#lipFeather)"/>
+            <path id="mouthCavity" d="M 124,200 Q 150,200 176,200 Q 150,200 124,200 Z" fill="url(#cavityGrad)"/>
+            <g clip-path="url(#mouthCavityClip)">
+              <g id="tongueGroup" transform="translate(0,10)">
+                <path d="M 134,212 Q 150,198 166,212 Q 158,220 142,220 Z" fill="url(#tongueGrad)"/>
+              </g>
+              <g id="lowerTeethGroup">
+                <path d="M 133,204 Q 150,206 167,204 L 165,213 Q 150,215 135,213 Z" fill="url(#teethGrad)"/>
+              </g>
+              <g id="upperTeethGroup" transform="translate(0,-3)">
+                <path d="M 131,191 Q 150,190 169,191 L 167,201 Q 150,203 133,201 Z" fill="url(#teethGrad)"/>
+                <path d="M 141,192 L 141,201 M 146,191 L 146,202 M 150,191 L 150,202 M 154,191 L 154,202 M 159,192 L 159,201"
+                      stroke="#94a3b8" stroke-width="0.45" opacity="0.45"/>
+              </g>
+            </g>
+            <path id="lowerLipPath" d="M 123,200 C 136,201 144,201 150,201 C 156,201 164,201 177,200 C 170,211 160,214 150,214 C 140,214 130,211 123,200 Z" fill="url(#tonyLowerLipGrad)" filter="url(#lipFeather)"/>
+            <ellipse id="lowerLipGloss" cx="150" cy="207.5" rx="9" ry="1.8" fill="#ffd6d6" opacity="0.34" filter="url(#lipFeather)"/>
+            <path id="upperLipPath" d="M 123,200 C 131,194 140,189 145,189 C 147.5,189 149,190.8 150,190.8 C 151,190.8 152.5,189 155,189 C 160,189 169,194 177,200 C 165,201 156,201 150,201 C 144,201 135,201 123,200 Z" fill="url(#tonyUpperLipGrad)" filter="url(#lipFeather)"/>
+            <path id="cupidHighlight" d="M 143,190.2 C 146,188.6 148.5,190.4 150,190.4 C 151.5,190.4 154,188.6 157,190.2" fill="none" stroke="#f5cfc7" stroke-width="0.8" opacity="0.35" stroke-linecap="round"/>
+            <circle id="leftLipCorner" cx="122.5" cy="200" r="1.2" fill="#240f0b" opacity="0.65"/>
+            <circle id="rightLipCorner" cx="177.5" cy="200" r="1.2" fill="#240f0b" opacity="0.65"/>
+          </g>
+        </svg>
+      </div>
+      <div class="status-dot"></div>
+    </div>
+    <div id="expressionBadge" class="expr-tag">MODE: COLD ALPHA ✦ IDLE</div>
+  </main>
+
+  <div id="speechBubble" class="speech-bubble">System online, Alpha. Tap my face or type below.</div>
+
+  <section class="dock">
+    <!-- Input + Speak -->
+    <div class="row">
+      <input id="customSpeechInput" type="text" class="cyber-input" placeholder="Talk to Tony...">
+      <button id="micBtn" onclick="toggleListen()" class="cyber-btn" title="Talk to Tony">🎤</button>
+      <button onclick="speakCustomInput()" class="cyber-btn">SEND</button>
+      <button onclick="speakNextQuote()" class="cyber-btn">QUOTE</button>
+    </div>
+
+    <!-- Old Voice + Expressions -->
+    <div class="row">
+      <label class="cyber-btn">
+        🎵 OLD VOICE
+        <input id="audioFileInput" type="file" accept="audio/*" style="display:none" onchange="loadAudioFile(event)">
+      </label>
+      <button class="cyber-btn" onclick="playOldVoice()">▶ PLAY MP3</button>
+      <button class="cyber-btn" onclick="stopAllAudio()">■ STOP</button>
+    </div>
+
+    <div class="row">
+      <div style="display:flex;gap:5px;flex-wrap:wrap;">
+        <button id="expr-alpha" class="cyber-btn active-pill" onclick="setExpression('ALPHA')">Cold Alpha</button>
+        <button id="expr-focus" class="cyber-btn" onclick="setExpression('FOCUS')">Focused Scan</button>
+        <button id="expr-smile" class="cyber-btn" onclick="setExpression('SMILE')">Warm Smile</button>
+      </div>
+      <div style="display:flex;gap:5px;">
+        <label class="cyber-btn">📷 FACE<input type="file" accept="image/*" style="display:none" onchange="loadFace(event)"></label>
+        <button id="calibrateToggleBtn" onclick="toggleCalib()" class="cyber-btn">CALIBRATE</button>
+      </div>
+    </div>
+
+    <!-- Calibration Drawer -->
+    <div id="calibrationDrawer" class="calib">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong style="color:#00ffe1">PRECISION FACE RIG</strong>
+        <button onclick="resetCalib()" class="cyber-btn" style="padding:3px 8px;">Reset</button>
+      </div>
+      <div class="calib-grid">
+        <div>Eyes Y <span id="calEyeYVal">0</span><input id="calEyeY" type="range" min="-25" max="25" step="0.5" value="0" oninput="updateCalib()"></div>
+        <div>Eye Spread <span id="calEyeSpreadVal">0</span><input id="calEyeSpread" type="range" min="-15" max="15" step="0.5" value="0" oninput="updateCalib()"></div>
+        <div>Mouth Y <span id="calMouthYVal">0</span><input id="calMouthY" type="range" min="-25" max="25" step="0.5" value="0" oninput="updateCalib()"></div>
+        <div>Mouth Size <span id="calMouthScaleVal">1.00</span><input id="calMouthScale" type="range" min="0.7" max="1.35" step="0.02" value="1" oninput="updateCalib()"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bottom-bar">TONY SHUTTER OS ✦ CLEAN &amp; SMART ✦ 2039</footer>
+
+  <audio id="oldAudio" crossorigin="anonymous"></audio>
+
+<script src="tony_config.js"></script>
+<script src="tony_brain.js"></script>
+<script>
+/* ============ TONY SHUTTER OS : complete script ============ */
+const E = id => document.getElementById(id);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, k) => a + (b - a) * k;
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+
+/* 1. CLOCK */
+function updateClock() {
+  const now = new Date();
+  E('clock').textContent = [now.getHours(), now.getMinutes(), now.getSeconds()].map(n => String(n).padStart(2, '0')).join(':');
+  E('date').textContent = now.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }).toUpperCase();
+}
+setInterval(updateClock, 1000); updateClock();
+
+/* 2. IMAGE LOADER */
+function loadFace(e) {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => E('portraitImg').src = ev.target.result;
+  reader.readAsDataURL(file);
+}
+
+/* 3. VISEMES & EXPRESSIONS */
+const VISEMES = {
+  REST:   { halfW:26.5, cornerY:0.4, upperLift:0,   upperInnerY:0.4,  lowerDrop:0,   lowerInnerY:0.4,  upperThick:11.2, lowerThick:13.0, teethY:-4.5, tongueY:11.0 },
+  CLOSED: { halfW:24.5, cornerY:0.8, upperLift:1.6, upperInnerY:0.8,  lowerDrop:-1.8,lowerInnerY:0.8,  upperThick:9.8,  lowerThick:11.2, teethY:-5.0, tongueY:12.0 },
+  OO:     { halfW:17.5, cornerY:1.0, upperLift:-2.2,upperInnerY:-2.4, lowerDrop:7.5, lowerInnerY:8.0,  upperThick:12.2, lowerThick:14.2, teethY:-3.2, tongueY:7.5 },
+  EH:     { halfW:27.2, cornerY:-0.6,upperLift:-2.6,upperInnerY:-2.8, lowerDrop:6.2, lowerInnerY:6.8,  upperThick:10.6, lowerThick:12.6, teethY:-1.6, tongueY:5.5 },
+  AA:     { halfW:27.8, cornerY:-0.4,upperLift:-3.5,upperInnerY:-3.8, lowerDrop:10.8,lowerInnerY:11.6, upperThick:10.2, lowerThick:12.4, teethY:-1.2, tongueY:4.2 },
+  EE:     { halfW:30.5, cornerY:-2.8,upperLift:-2.4,upperInnerY:-2.6, lowerDrop:3.4, lowerInnerY:4.0,  upperThick:9.8,  lowerThick:11.8, teethY:-1.4, tongueY:6.0 },
+  TH:     { halfW:26.8, cornerY:-0.5,upperLift:-2.5,upperInnerY:-2.6, lowerDrop:5.8, lowerInnerY:6.2,  upperThick:10.6, lowerThick:12.5, teethY:-1.5, tongueY:-0.8 }
+};
+const mix = (a, b, t) => { const o = {}; for (const k in a) o[k] = lerp(a[k], b[k], t); return o; };
+VISEMES.CONS = mix(VISEMES.CLOSED, VISEMES.EH, 0.45);
+
+const EXPRESSIONS = {
+  ALPHA: { label:'COLD ALPHA',   upperLidOffset:3.0,  lowerLidOffset:-1.0, browInnerY:2.0,  browOuterY:-0.6, smileCornerY:-0.5, smileWidthBoost:0.8, irisGlow:0.55 },
+  FOCUS: { label:'FOCUSED SCAN', upperLidOffset:-0.6, lowerLidOffset:0.4,  browInnerY:3.2,  browOuterY:0.5,  smileCornerY:0.5,  smileWidthBoost:-0.5, irisGlow:0.8 },
+  SMILE: { label:'WARM SMILE',   upperLidOffset:1.0,  lowerLidOffset:-2.2, browInnerY:-1.6, browOuterY:-1.2, smileCornerY:-2.8, smileWidthBoost:2.5, irisGlow:0.6 }
+};
+
+let curMouth = { ...VISEMES.REST }, tgtMouth = { ...VISEMES.REST };
+let curExpr = { ...EXPRESSIONS.ALPHA }, tgtExpr = { ...EXPRESSIONS.ALPHA };
+let activeExprKey = 'ALPHA';
+let isSpeaking = false, isListening = false, isThinking = false;
+let blinkAmt = 0, isBlinking = false;
+const gaze = { tx: 0, ty: 0, x: 0, y: 0, mx: 0, my: 0, lastPointer: -1e9, nextSaccade: 0, nextMicro: 0 };
+const cal = Object.assign({ eyeY: 0, eyeSpread: 0, mouthY: 0, mouthScale: 1 }, LS.get('tony_cal', {}));
+
+/* Where the rig mouth sits on THIS portrait (300x300 rig units) */
+const MOUTH_BASE = { y: 229, scale: 1.3 };
+const BROW_BASE_Y = -10;   // drawn brows sit on the real brows of this portrait
+
+/* 4. GAZE: follows your finger/mouse, wanders when idle, looks at you when talking */
+function aimAt(clientX, clientY) {
+  const r = E('avatarFrame').getBoundingClientRect();
+  const dx = (clientX - (r.left + r.width / 2)) / (window.innerWidth / 2);
+  const dy = (clientY - (r.top + r.height / 2)) / (window.innerHeight / 2);
+  gaze.tx = clamp(dx, -1, 1) * 3.8;
+  gaze.ty = clamp(dy, -1, 1) * 2.3;
+  gaze.lastPointer = performance.now();
+  gaze.nextSaccade = gaze.lastPointer + 1500;
+}
+window.addEventListener('pointermove', e => aimAt(e.clientX, e.clientY), { passive: true });
+window.addEventListener('pointerdown', e => aimAt(e.clientX, e.clientY), { passive: true });
+
+function pickGazeTarget(now) {
+  const rnd = () => Math.random() * 2 - 1;
+  if (isListening) { gaze.tx = rnd() * 0.5; gaze.ty = 0.2 + rnd() * 0.3; }            // looks right at you
+  else if (isThinking) { gaze.tx = -2.4 + rnd() * 0.6; gaze.ty = -1.7 + rnd() * 0.3; } // glances up and away
+  else if (isSpeaking) { gaze.tx = rnd() * 1.1; gaze.ty = rnd() * 0.7; }              // mostly at you
+  else if (now - gaze.lastPointer > 4000) {                                          // idle wander
+    if (Math.random() < 0.25) { gaze.tx = 0; gaze.ty = 0; }
+    else { gaze.tx = rnd() * 3.4; gaze.ty = rnd() * 1.9; }
+  }
+  gaze.nextSaccade = now + 700 + Math.random() * 2400;
+}
+
+function triggerBlink(double = false) {
+  if (isBlinking) return;
+  isBlinking = true;
+  const start = performance.now(), dur = 160;
+  (function step(now) {
+    const p = Math.min(1, (now - start) / dur);
+    blinkAmt = Math.sin(p * Math.PI);
+    if (p < 1) requestAnimationFrame(step);
+    else { blinkAmt = 0; isBlinking = false; if (double) setTimeout(() => triggerBlink(false), 120); }
+  })(start);
+}
+(function blinkLoop() {
+  if (!document.hidden) triggerBlink(Math.random() < 0.18);
+  setTimeout(blinkLoop, 1800 + Math.random() * 3600);
+})();
+
+/* 5. SPEECH: text -> mouth shapes */
+const lip = { text: '', start: 0, started: false, bIdx: null, bT: 0, msPerChar: 62, token: 0, active: false };
+let audioLip = false, voiceCache = null;
+
+function visemeAt(text, i) {
+  const c = (text[i] || '').toLowerCase();
+  if (!c) return 'REST';
+  if (text.slice(i, i + 2).toLowerCase() === 'th') return 'TH';
+  if ('bmp'.includes(c)) return 'CLOSED';
+  if ('fv'.includes(c)) return 'EH';
+  if ('a'.includes(c)) return 'AA';
+  if ('e'.includes(c)) return 'EH';
+  if ('iy'.includes(c)) return 'EE';
+  if ('ouwq'.includes(c)) return 'OO';
+  if (/[\s.,!?;:\-]/.test(c)) return 'CLOSED';
+  return 'CONS';
+}
+
+function pickVoice() {
+  if (!('speechSynthesis' in window)) return null;
+  const vs = speechSynthesis.getVoices();
+  if (!vs.length) return null;
+  return voiceCache = (voiceCache && vs.includes(voiceCache)) ? voiceCache :
+    vs.find(v => /en[-_]US/i.test(v.lang) && /male|david|guy|daniel|google us/i.test(v.name) && !/female|zira/i.test(v.name)) ||
+    vs.find(v => /^en/i.test(v.lang)) || vs[0];
+}
+if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => { voiceCache = null; };
+
+function setBubble(t, active = false) {
+  E('speechBubble').textContent = t;
+  E('speechBubble').classList.toggle('active-speech', active);
+}
+
+function say(text, expr) {
+  text = String(text || '').trim();
+  if (!text) return;
+  stopAllAudio(true);
+  if (expr && EXPRESSIONS[expr]) setExpression(expr);
+  const token = ++lip.token;
+  Object.assign(lip, { text, start: performance.now(), started: false, bIdx: null, active: true, msPerChar: 62, noVoice: !('speechSynthesis' in window) });
+  isSpeaking = true;
+  E('avatarFrame').classList.add('speaking');
+  setBubble('', true);
+  updateBadge();
+
+  const begin = () => { if (token === lip.token && !lip.started) { lip.started = true; lip.start = performance.now(); } };
+  const finish = () => { if (token === lip.token) endSpeech(); };
+
+  if ('speechSynthesis' in window) {
+    try {
+      const u = new SpeechSynthesisUtterance(text);
+      const v = pickVoice(); if (v) { u.voice = v; u.lang = v.lang; }
+      u.rate = 1; u.pitch = 0.95;
+      u.onstart = begin;
+      u.onboundary = ev => { if (token === lip.token && ev.charIndex != null) { lip.bIdx = ev.charIndex; lip.bT = performance.now(); } };
+      u.onend = finish;
+      u.onerror = () => { if (token === lip.token) { lip.noVoice = true; begin(); } }; // voice failed: keep the lips moving on a timer
+      speechSynthesis.cancel();
+      speechSynthesis.speak(u);
+    } catch (e) { /* silent fallback below */ }
+  }
+  if (lip.noVoice) begin();
+  setTimeout(begin, 1200); // if the phone is slow to start its voice, animate anyway
+  setTimeout(finish, text.length * 95 + 4500); // safety: never get stuck "speaking"
+}
+
+function endSpeech() {
+  lip.active = false; isSpeaking = false;
+  tgtMouth = { ...VISEMES.REST };
+  E('avatarFrame').classList.remove('speaking');
+  if (lip.text) setBubble(lip.text, false);
+  updateBadge();
+}
+
+function updateLip(now) {
+  if (!lip.active || !lip.started) return;
+  let idx = lip.bIdx != null ? lip.bIdx + (now - lip.bT) / lip.msPerChar : (now - lip.start) / lip.msPerChar;
+  if (lip.noVoice && idx >= lip.text.length + 6) { endSpeech(); return; }
+  idx = Math.min(idx, lip.text.length);
+  const i = Math.floor(idx);
+  const key = idx >= lip.text.length ? 'REST' : visemeAt(lip.text, i);
+  const wob = 0.8 + 0.2 * Math.sin(now / 55);                       // natural jaw flutter
+  tgtMouth = mix(VISEMES.REST, VISEMES[key], key === 'REST' ? 1 : wob);
+  const shown = lip.text.slice(0, i + 1);
+  if (E('speechBubble').textContent !== shown) E('speechBubble').textContent = shown;
+}
+
+/* 6. OLD VOICE (mp3): mouth follows the loudness */
+let audioCtx = null, analyser = null, ampBuf = null, srcNode = null;
+function loadAudioFile(ev) {
+  const f = ev.target.files && ev.target.files[0];
+  if (!f) return;
+  const a = E('oldAudio');
+  if (a._url) URL.revokeObjectURL(a._url);
+  a._url = URL.createObjectURL(f);
+  a.src = a._url;
+  setBubble('Voice loaded: ' + f.name + '. Press PLAY MP3.');
+}
+function playOldVoice() {
+  const a = E('oldAudio');
+  if (!a.src) { setBubble('Load a voice file first with OLD VOICE.'); return; }
+  try {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      analyser = audioCtx.createAnalyser(); analyser.fftSize = 512;
+      ampBuf = new Uint8Array(analyser.fftSize);
+      srcNode = audioCtx.createMediaElementSource(a);
+      srcNode.connect(analyser); analyser.connect(audioCtx.destination);
+    }
+    audioCtx.resume();
+  } catch (e) { analyser = null; }
+  stopAllAudio(true);
+  a.currentTime = 0;
+  a.play().then(() => {
+    audioLip = true; isSpeaking = true;
+    E('avatarFrame').classList.add('speaking'); updateBadge();
+  }).catch(() => setBubble('Could not play that file.'));
+  a.onended = () => stopAllAudio();
+}
+function stopAllAudio(keepBubble = false) {
+  try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (e) {}
+  const a = E('oldAudio'); if (a && !a.paused) a.pause();
+  lip.token++; lip.active = false; audioLip = false; isSpeaking = false;
+  tgtMouth = { ...VISEMES.REST };
+  E('avatarFrame').classList.remove('speaking');
+  if (!keepBubble) setBubble(lip.text || 'Stopped.');
+  updateBadge();
+}
+function updateAudioLip(now) {
+  if (!audioLip) return;
+  let level = 0.5;
+  if (analyser) {
+    analyser.getByteTimeDomainData(ampBuf);
+    let s = 0; for (let i = 0; i < ampBuf.length; i++) { const v = (ampBuf[i] - 128) / 128; s += v * v; }
+    level = clamp((Math.sqrt(s / ampBuf.length) - 0.015) * 7, 0, 1);
+  } else level = 0.5 + 0.4 * Math.sin(now / 90);
+  const shape = ['AA', 'EH', 'OO', 'EE'][Math.floor(now / 140) % 4];
+  tgtMouth = mix(VISEMES.CLOSED, VISEMES[shape], level);
+}
+
+/* 7. EXPRESSIONS + BADGE */
+function setExpression(key) {
+  if (!EXPRESSIONS[key]) return;
+  activeExprKey = key; tgtExpr = { ...EXPRESSIONS[key] };
+  ['alpha', 'focus', 'smile'].forEach(k => E('expr-' + k).classList.toggle('active-pill', k.toUpperCase() === key));
+  updateBadge();
+}
+function updateBadge() {
+  const st = isThinking ? 'THINKING' : isListening ? 'LISTENING' : isSpeaking ? 'SPEAKING' : 'IDLE';
+  const brain = (window.TonyBrain && TonyBrain.ready()) ? TonyBrain.stageName().toUpperCase() : 'OFF';
+  E('expressionBadge').textContent = 'MODE: ' + EXPRESSIONS[activeExprKey].label + ' ✦ ' + st + ' ✦ BRAIN: ' + brain;
+}
+
+/* 8. TALKING TO TONY (typed or spoken) */
+const QUOTES = [
+  'I am awake. I am watching. I am learning.',
+  'Every day with you teaches me something new.',
+  'Tell me something I do not know yet.',
+  'I remember the things that matter to me.',
+  'Quiet is nice too. I can just be here with you.'
+];
+let quoteIdx = 0;
+function speakNextQuote() {
+  if (window.TonyBrain && TonyBrain.ready()) { askTony('*gently taps your face*'); return; }
+  say(QUOTES[quoteIdx++ % QUOTES.length], quoteIdx % 2 ? 'SMILE' : 'FOCUS');
+}
+async function askTony(text) {
+  if (window.TonyBrain && TonyBrain.ready()) {
+    stopAllAudio(true);
+    isThinking = true; setExpression('FOCUS'); setBubble('...'); gaze.nextSaccade = 0;
+    const r = await TonyBrain.chat(text);
+    isThinking = false;
+    say(r.say, r.expression);
+  } else {
+    say(text);          // no brain connected yet: he repeats what you type
+  }
+}
+function speakCustomInput() {
+  const input = E('customSpeechInput');
+  const v = input.value.trim();
+  if (!v) { speakNextQuote(); return; }
+  input.value = '';
+  askTony(v);
+}
+E('customSpeechInput').addEventListener('keydown', e => { if (e.key === 'Enter') speakCustomInput(); });
+
+/* hearing you (speech recognition; the browser needs mic permission + https) */
+let rec = null;
+function toggleListen() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { setBubble('This browser cannot hear me. Try Chrome.'); return; }
+  if (isListening && rec) { rec.stop(); return; }
+  stopAllAudio(true);
+  rec = new SR(); rec.lang = 'en-US'; rec.interimResults = false; rec.maxAlternatives = 1;
+  rec.onresult = e => { const t = e.results[0][0].transcript; setBubble('You: ' + t); askTony(t); };
+  rec.onerror = e => { setBubble(e.error === 'not-allowed' ? 'Allow the microphone for this page, then try again.' : 'I could not hear you (' + e.error + ').'); };
+  rec.onend = () => { isListening = false; E('micBtn').classList.remove('active-pill'); updateBadge(); };
+  try { rec.start(); isListening = true; E('micBtn').classList.add('active-pill'); setBubble('Listening...'); gaze.nextSaccade = 0; updateBadge(); }
+  catch (e) { setBubble('Mic is busy. Try again.'); }
+}
+
+/* 9. CALIBRATION */
+function toggleCalib() {
+  const d = E('calibrationDrawer'); d.classList.toggle('show');
+  E('calibrateToggleBtn').classList.toggle('active-pill', d.classList.contains('show'));
+}
+function syncCalibUI() {
+  E('calEyeY').value = cal.eyeY; E('calEyeSpread').value = cal.eyeSpread;
+  E('calMouthY').value = cal.mouthY; E('calMouthScale').value = cal.mouthScale;
+  E('calEyeYVal').textContent = (+cal.eyeY).toFixed(1); E('calEyeSpreadVal').textContent = (+cal.eyeSpread).toFixed(1);
+  E('calMouthYVal').textContent = (+cal.mouthY).toFixed(1); E('calMouthScaleVal').textContent = (+cal.mouthScale).toFixed(2);
+}
+function updateCalib() {
+  cal.eyeY = +E('calEyeY').value; cal.eyeSpread = +E('calEyeSpread').value;
+  cal.mouthY = +E('calMouthY').value; cal.mouthScale = +E('calMouthScale').value;
+  syncCalibUI(); LS.set('tony_cal', cal);
+}
+function resetCalib() { Object.assign(cal, { eyeY: 0, eyeSpread: 0, mouthY: 0, mouthScale: 1 }); syncCalibUI(); LS.set('tony_cal', cal); }
+syncCalibUI();
+
+/* 10. RIG RENDER */
+const R = {};
+['leftBrow','rightBrow','leftEyeAll','rightEyeAll','leftIrisGroup','rightIrisGroup','leftUpperLid','leftLowerLid',
+ 'rightUpperLid','rightLowerLid','leftEyeGlow','rightEyeGlow','mouthMasterGroup','mouthCavity','mouthCavityClipPath',
+ 'upperLipPath','lowerLipPath','lowerLipGloss','cupidHighlight','upperTeethGroup','lowerTeethGroup','tongueGroup',
+ 'leftLipCorner','rightLipCorner','chinShadow'].forEach(id => R[id] = E(id));
+const f = n => n.toFixed(2);
+
+function renderMouth(m, ex) {
+  const cx = 150, cy = 200;
+  const w = m.halfW + ex.smileWidthBoost * 0.5;
+  const cornerY = cy + m.cornerY + ex.smileCornerY * 0.5;
+  const Lx = cx - w, Rx = cx + w;
+  const yTop = cy - m.upperThick + m.upperLift;
+  const yUI = cy + m.upperInnerY, yLI = cy + m.lowerInnerY;
+  const yLB = cy + m.lowerDrop + m.lowerThick;
+  const upper =
+    `M ${f(Lx)},${f(cornerY)} C ${f(Lx + 8)},${f(yTop + 5)} ${f(cx - 10)},${f(yTop)} ${f(cx - 5)},${f(yTop)} ` +
+    `C ${f(cx - 2.5)},${f(yTop)} ${f(cx - 1)},${f(yTop + 1.8)} ${cx},${f(yTop + 1.8)} ` +
+    `C ${f(cx + 1)},${f(yTop + 1.8)} ${f(cx + 2.5)},${f(yTop)} ${f(cx + 5)},${f(yTop)} ` +
+    `C ${f(cx + 10)},${f(yTop)} ${f(Rx - 8)},${f(yTop + 5)} ${f(Rx)},${f(cornerY)} ` +
+    `C ${f(Rx - 12)},${f(yUI)} ${f(cx + 8)},${f(yUI)} ${cx},${f(yUI)} C ${f(cx - 8)},${f(yUI)} ${f(Lx + 12)},${f(yUI)} ${f(Lx)},${f(cornerY)} Z`;
+  const lower =
+    `M ${f(Lx)},${f(cornerY)} C ${f(Lx + 12)},${f(yLI)} ${f(cx - 8)},${f(yLI)} ${cx},${f(yLI)} ` +
+    `C ${f(cx + 8)},${f(yLI)} ${f(Rx - 12)},${f(yLI)} ${f(Rx)},${f(cornerY)} ` +
+    `C ${f(Rx - 8)},${f(yLB - 2)} ${f(cx + 10)},${f(yLB)} ${cx},${f(yLB)} C ${f(cx - 10)},${f(yLB)} ${f(Lx + 8)},${f(yLB - 2)} ${f(Lx)},${f(cornerY)} Z`;
+  const cavity =
+    `M ${f(Lx)},${f(cornerY)} C ${f(Lx + 12)},${f(yUI)} ${f(cx - 8)},${f(yUI)} ${cx},${f(yUI)} C ${f(cx + 8)},${f(yUI)} ${f(Rx - 12)},${f(yUI)} ${f(Rx)},${f(cornerY)} ` +
+    `C ${f(Rx - 12)},${f(yLI)} ${f(cx + 8)},${f(yLI)} ${cx},${f(yLI)} C ${f(cx - 8)},${f(yLI)} ${f(Lx + 12)},${f(yLI)} ${f(Lx)},${f(cornerY)} Z`;
+  R.upperLipPath.setAttribute('d', upper);
+  R.lowerLipPath.setAttribute('d', lower);
+  R.mouthCavity.setAttribute('d', cavity);
+  R.mouthCavityClipPath.setAttribute('d', cavity);
+  R.upperTeethGroup.setAttribute('transform', `translate(0 ${f(yUI - 199.5)})`);
+  R.lowerTeethGroup.setAttribute('transform', `translate(0 ${f(yLI - 207.5)})`);
+  R.tongueGroup.setAttribute('transform', `translate(0 ${f(m.tongueY - 1)})`);
+  R.lowerLipGloss.setAttribute('cy', f(yLB - 6));
+  R.cupidHighlight.setAttribute('transform', `translate(0 ${f(yTop - 188.8)})`);
+  R.chinShadow.setAttribute('cy', f(yLB + 3));
+  R.leftLipCorner.setAttribute('cx', f(Lx - 0.5)); R.leftLipCorner.setAttribute('cy', f(cornerY));
+  R.rightLipCorner.setAttribute('cx', f(Rx + 0.5)); R.rightLipCorner.setAttribute('cy', f(cornerY));
+  const s = MOUTH_BASE.scale * cal.mouthScale;
+  R.mouthMasterGroup.setAttribute('transform', `translate(150 ${f(MOUTH_BASE.y + cal.mouthY)}) scale(${f(s)}) translate(-150 -200)`);
+  // at rest the real lips of the portrait show; the rig mouth fades in as the mouth opens
+  const open = m.lowerInnerY - m.upperInnerY;
+  R.mouthMasterGroup.setAttribute('opacity', f(clamp(open / 2.5, 0, 1)));
+}
+
+let lastT = performance.now();
+function renderLoop(now) {
+  const dt = Math.min((now - lastT) / 1000, 0.1); lastT = now;
+  const t = now / 1000;
+  const mK = 1 - Math.exp(-26 * dt), eK = 1 - Math.exp(-8 * dt), gK = 1 - Math.exp(-16 * dt);
+
+  updateLip(now); updateAudioLip(now);
+  if (now > gaze.nextSaccade) pickGazeTarget(now);
+  if (now > gaze.nextMicro) { gaze.mx = (Math.random() - 0.5) * 0.5; gaze.my = (Math.random() - 0.5) * 0.35; gaze.nextMicro = now + 180 + Math.random() * 380; }
+
+  for (const k in curMouth) curMouth[k] = lerp(curMouth[k], tgtMouth[k], mK);
+  for (const k in curExpr) if (typeof curExpr[k] === 'number') curExpr[k] = lerp(curExpr[k], tgtExpr[k], eK);
+  gaze.x = lerp(gaze.x, gaze.tx, gK); gaze.y = lerp(gaze.y, gaze.ty, gK);
+
+  /* eyes */
+  const gx = clamp(gaze.x + gaze.mx, -4.2, 4.2), gy = clamp(gaze.y + gaze.my, -2.6, 2.6);
+  R.leftIrisGroup.setAttribute('transform', `translate(${f(gx)} ${f(gy)})`);
+  R.rightIrisGroup.setAttribute('transform', `translate(${f(gx)} ${f(gy)})`);
+  R.leftEyeAll.setAttribute('transform', `translate(${f(-cal.eyeSpread)} ${f(cal.eyeY)})`);
+  R.rightEyeAll.setAttribute('transform', `translate(${f(cal.eyeSpread)} ${f(cal.eyeY)})`);
+
+  /* lids: expression + blink + lids follow the gaze up/down */
+  const up = curExpr.upperLidOffset + blinkAmt * 14 + gy * 0.9;
+  const lo = curExpr.lowerLidOffset - blinkAmt * 7 + gy * 0.3;
+  for (const s of ['left', 'right']) {
+    R[s + 'UpperLid'].setAttribute('y', f(106 + up));
+    R[s + 'LowerLid'].setAttribute('y', f(144 + lo));
+  }
+  const pulse = 0.5 + 0.5 * Math.sin(t * 2.2);
+  const glow = (0.22 + curExpr.irisGlow * 0.38 + pulse * 0.12) * (1 - blinkAmt * 0.8);
+  R.leftEyeGlow.setAttribute('opacity', f(glow)); R.rightEyeGlow.setAttribute('opacity', f(glow));
+
+  /* brows */
+  const bi = curExpr.browInnerY, bo = curExpr.browOuterY, mid = (bi + bo) / 2 - blinkAmt * 0.6, by = cal.eyeY + BROW_BASE_Y;
+  R.leftBrow.setAttribute('d',  `M ${f(73 - cal.eyeSpread)},${f(119 + bo + by)} Q ${f(99 - cal.eyeSpread)},${f(108 + mid + by)} ${f(126 - cal.eyeSpread)},${f(119 + bi + by)}`);
+  R.rightBrow.setAttribute('d', `M ${f(174 + cal.eyeSpread)},${f(119 + bi + by)} Q ${f(201 + cal.eyeSpread)},${f(108 + mid + by)} ${f(227 + cal.eyeSpread)},${f(119 + bo + by)}`);
+
+  renderMouth(curMouth, curExpr);
+
+  /* head: breathing + slight turn toward where he looks */
+  E('avatarFrame').style.transform =
+    `rotateY(${f(gaze.x * 0.9)}deg) rotateX(${f(-gaze.y * 0.9)}deg) scale(${f(1 + Math.sin(t * 1.6) * 0.004)})`;
+
+  requestAnimationFrame(renderLoop);
+}
+requestAnimationFrame(renderLoop);
+setExpression('ALPHA');
+
+</script>
+</body>
+</html>
